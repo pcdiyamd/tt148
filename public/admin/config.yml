@@ -40,7 +40,7 @@ collections:
     extension: md
     format: yaml-frontmatter
     slug:
-      template: '{{slug}}'
+      template: '{{title}}'
       editable: true
     preview_path: '/posts/{{slug}}/'
     summary: '{{title}}（{{published | date("YYYY-MM-DD")}}）'
