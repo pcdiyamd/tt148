@@ -1,30 +1,32 @@
-import { siteConfig } from '@/config'
-import rss from '@astrojs/rss'
-import { getSortedPosts } from '@utils/content-utils'
-import type { APIContext } from 'astro'
-import MarkdownIt from 'markdown-it'
-import sanitizeHtml from 'sanitize-html'
+import rss, { type RSSFeedItem } from "@astrojs/rss";
+import { getSortedPosts } from "@utils/content-utils";
+import { formatDateI18nWithTime } from "@utils/date-utils";
+import { renderFeedEntries } from "@utils/feed-utils";
+import type { APIContext } from "astro";
+import { siteConfig } from "@/config";
+import pkg from "../../package.json";
 
-const parser = new MarkdownIt()
+export const prerender = true;
 
-export async function GET(context: APIContext) {
-  const blog = await getSortedPosts()
-
-  return rss({
-    title: siteConfig.title,
-    description: siteConfig.subtitle || 'No description',
-    site: context.site ?? 'https://fuwari.vercel.app',
-    items: blog.map(post => {
-      return {
-        title: post.data.title,
-        pubDate: post.data.published,
-        description: post.data.description || '',
-        link: `/posts/${post.slug}/`,
-        content: sanitizeHtml(parser.render(post.body), {
-          allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img']),
-        }),
-      }
-    }),
-    customData: `<language>${siteConfig.lang}</language>`,
-  })
+export async function GET(context: APIContext): Promise<Response> {
+	const includeContent = (siteConfig.feed?.contentMode ?? "full") === "full";
+	const blog = await getSortedPosts();
+	const entries = await renderFeedEntries(blog, { includeContent });
+	const feedItems: RSSFeedItem[] = entries.map((entry) => ({
+		title: entry.title,
+		pubDate: entry.published,
+		description: entry.description,
+		link: entry.link,
+		...(includeContent ? { content: entry.content } : {}),
+	}));
+	return rss({
+		title: siteConfig.title,
+		description: siteConfig.subtitle || "No description",
+		site: context.site ?? "https://tt148.pages.dev",
+		customData: `<templateTheme>Firefly</templateTheme>
+		<templateThemeVersion>${pkg.version}</templateThemeVersion>
+		<templateThemeUrl>https://github.com/CuteLeaf/Firefly</templateThemeUrl>
+		<lastBuildDate>${formatDateI18nWithTime(new Date())}</lastBuildDate>`,
+		items: feedItems,
+	});
 }
