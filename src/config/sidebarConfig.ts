@@ -99,6 +99,12 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 	// 右侧边栏组件配置列表
 	rightComponents: [
 		{
+			type: "sports",
+			enable: true,
+			position: "top",
+			showOnPostPage: true,
+		},
+		{
 			// 组件类型：最新动态组件
 			type: "dynamic",
 			// 是否启用该组件
@@ -234,6 +240,11 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 	// 移动端底部组件配置列表
 	// 这些组件只在移动端(<768px)显示在页面底部，独立于左右侧边栏配置
 	mobileBottomComponents: [
+		{
+			type: "sports",
+			enable: true,
+			showOnPostPage: true,
+		},
 		{
 			// 组件类型：用户资料组件
 			type: "profile",

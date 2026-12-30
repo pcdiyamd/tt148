@@ -1,0 +1,21 @@
+---
+import WidgetLayout from "@/components/common/WidgetLayout.astro";
+import data from "@/data/sports.json";
+
+const month = data.activities[0].date.slice(0, 7);
+const acts = data.activities.filter(a => a.date.startsWith(month));
+const sum = (t: string) => acts.filter(a => a.type === t);
+const run = sum("跑步"), walk = sum("健走");
+const km = (list: typeof acts) => list.reduce((s, a) => s + a.distanceKm, 0).toFixed(1);
+const latest = acts[0];
+---
+<WidgetLayout name={`運動紀錄・${Number(month.slice(5, 7))}月`} id="sports-widget">
+  <div class="space-y-2 text-sm">
+    <div class="flex justify-between"><span>🏃 跑步</span><span class="font-bold">{km(run)} km・{run.length} 次</span></div>
+    <div class="flex justify-between"><span>🚶 健走</span><span class="font-bold">{km(walk)} km・{walk.length} 次</span></div>
+    <div class="pt-2 border-t border-black/10 dark:border-white/10 opacity-70">
+      最近：{latest.date.slice(5)} {latest.type} {latest.distanceKm.toFixed(2)} km
+    </div>
+    <a href="/sports/" class="block text-center rounded-lg bg-(--primary) text-white py-1.5 mt-1">看全部紀錄</a>
+  </div>
+</WidgetLayout>
