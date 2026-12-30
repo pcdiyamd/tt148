@@ -99,6 +99,37 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 	// 右侧边栏组件配置列表
 	rightComponents: [
 		{
+			// 组件类型：广告栏组件 2
+			type: "advertisement",
+			// 是否启用该组件
+			enable: true,
+			// 组件位置
+			position: "top",
+			// 是否在文章详情页显示
+			showOnPostPage: true,
+			// 组件专属配置（广告内容直接在此配置）
+			specificConfig: {
+				ad: {
+					title: "房屋出租",
+					image: {
+						src: "/assets/images/ad/house-rental.webp",
+						alt: "台東市更生路透天出租",
+						link: "/posts/house-rental-taitung/",
+						external: false,
+					},
+					content:
+						"台東市更生路透天出租",
+					link: {
+						text: "看詳情",
+						url: "/posts/house-rental-taitung/",
+						external: false,
+					},
+					closable: false,
+					displayCount: -1,
+				},
+			},
+		},
+		{
 			// 组件类型：最新动态组件
 			type: "dynamic",
 			// 是否启用该组件
@@ -188,9 +219,9 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 			specificConfig: {
 				ad: {
 					image: {
-						src: "/assets/images/ad/ad1.webp",
-						alt: "广告横幅",
-						link: "https://haoka.lot-ml.com/plugreg.html?agentid=1423316",
+						src: "",
+						alt: "",
+						link: "",
 						external: true,
 					},
 					// 是否允许关闭广告
@@ -204,24 +235,30 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 				},
 			},
 		},
+
+	],
+
+	// 移动端底部组件配置列表
+	// 这些组件只在移动端(<768px)显示在页面底部，独立于左右侧边栏配置
+	mobileBottomComponents: [
 		{
-			// 组件类型：广告栏组件 2
+			// 组件类型：广告栏组件（移动端）
 			type: "advertisement",
-			// 是否启用该组件
-			enable: false,
-			// 组件位置
-			position: "sticky",
-			// 是否在文章详情页显示
+			enable: true,
 			showOnPostPage: true,
-			// 组件专属配置（广告内容直接在此配置）
 			specificConfig: {
 				ad: {
-					title: "支持博主",
-					content:
-						"如果您觉得本站内容对您有帮助，欢迎支持我们的创作！您的支持是我们持续更新的动力。",
+					title: "房屋出租",
+					image: {
+						src: "/assets/images/ad/house-rental.webp",
+						alt: "台東市更生路透天出租",
+						link: "/posts/house-rental-taitung/",
+						external: false,
+					},
+					content: "台東市更生路透天出租",
 					link: {
-						text: "支持一下",
-						url: "about/",
+						text: "看詳情",
+						url: "/posts/house-rental-taitung/",
 						external: false,
 					},
 					closable: false,
@@ -229,11 +266,6 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 				},
 			},
 		},
-	],
-
-	// 移动端底部组件配置列表
-	// 这些组件只在移动端(<768px)显示在页面底部，独立于左右侧边栏配置
-	mobileBottomComponents: [
 		{
 			// 组件类型：用户资料组件
 			type: "profile",
