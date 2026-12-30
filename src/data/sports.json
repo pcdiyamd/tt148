@@ -1,0 +1,78 @@
+{
+  "updatedAt": "2026-12-31",
+  "source": "COROS",
+  "activities": [
+    {
+      "date": "2026-12-29",
+      "type": "跑步",
+      "distanceKm": 10.02,
+      "durationMin": 58,
+      "pace": "5'47\"",
+      "avgHr": 148
+    },
+    {
+      "date": "2026-12-27",
+      "type": "健走",
+      "distanceKm": 3.24,
+      "durationMin": 42,
+      "pace": "12'58\"",
+      "avgHr": 96
+    },
+    {
+      "date": "2026-12-23",
+      "type": "跑步",
+      "distanceKm": 8.03,
+      "durationMin": 47,
+      "pace": "5'51\"",
+      "avgHr": 150
+    },
+    {
+      "date": "2026-12-21",
+      "type": "跑步",
+      "distanceKm": 15.2,
+      "durationMin": 92,
+      "pace": "6'03\"",
+      "avgHr": 142
+    },
+    {
+      "date": "2026-11-21",
+      "type": "健走",
+      "distanceKm": 2.11,
+      "durationMin": 30,
+      "pace": "13'58\"",
+      "avgHr": 94
+    },
+    {
+      "date": "2026-11-20",
+      "type": "健走",
+      "distanceKm": 2.6,
+      "durationMin": 35,
+      "pace": "13'20\"",
+      "avgHr": 95
+    },
+    {
+      "date": "2026-11-15",
+      "type": "跑步",
+      "distanceKm": 6.51,
+      "durationMin": 37,
+      "pace": "5'41\"",
+      "avgHr": 145
+    },
+    {
+      "date": "2026-10-10",
+      "type": "健走",
+      "distanceKm": 1.68,
+      "durationMin": 20,
+      "pace": "11'54\"",
+      "avgHr": 92
+    },
+    {
+      "date": "2026-10-05",
+      "type": "跑步",
+      "distanceKm": 7.02,
+      "durationMin": 40,
+      "pace": "5'42\"",
+      "avgHr": 146
+    }
+  ]
+}

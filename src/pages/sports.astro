@@ -1,0 +1,68 @@
+---
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import data from "@/data/sports.json";
+
+const acts = data.activities;
+const months = [...new Set(acts.map(a => a.date.slice(0, 7)))];
+const monthActs = (m: string) => acts.filter(a => a.date.startsWith(m));
+const sumKm = (list: typeof acts) => list.reduce((s, a) => s + a.distanceKm, 0);
+const sumHr = (list: typeof acts) => (list.reduce((s, a) => s + a.durationMin, 0) / 60).toFixed(1);
+const icon = (t: string) => (t === "跑步" ? "🏃" : "🚶");
+const fmtDate = (d: string) => `${Number(d.slice(5, 7))}月${Number(d.slice(8, 10))}日`;
+---
+<MainGridLayout title="運動紀錄" description="COROS 運動紀錄">
+  <div class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-32">
+    <div class="card-base z-10 px-6 md:px-9 py-6 relative w-full">
+      <div class="flex items-baseline justify-between mb-6">
+        <h1 class="text-2xl font-bold">運動紀錄</h1>
+        <div class="flex gap-2 text-sm" id="sports-filter">
+          <button data-f="all" class="px-3 py-1 rounded-full bg-(--primary) text-white">全部</button>
+          <button data-f="跑步" class="px-3 py-1 rounded-full bg-black/5 dark:bg-white/10">跑步</button>
+          <button data-f="健走" class="px-3 py-1 rounded-full bg-black/5 dark:bg-white/10">健走</button>
+        </div>
+      </div>
+      {months.map(m => (
+        <section class="mb-8" data-month={m}>
+          <div class="flex items-baseline justify-between mb-3">
+            <h2 class="text-xl font-bold">{Number(m.slice(5, 7))}月</h2>
+            <div class="text-right">
+              <div class="text-xl font-bold" data-month-km>{sumKm(monthActs(m)).toFixed(2)} km</div>
+              <div class="text-sm opacity-60" data-month-meta>{monthActs(m).length} 次運動・{sumHr(monthActs(m))} 小時</div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            {monthActs(m).map(a => (
+              <article class="rounded-xl bg-black/5 dark:bg-white/10 p-4" data-type={a.type} data-km={a.distanceKm} data-min={a.durationMin}>
+                <div class="text-2xl font-bold">{icon(a.type)} {a.distanceKm.toFixed(2)} <span class="text-base">km</span></div>
+                <div class="opacity-70 mt-1">{a.durationMin} 分鐘・{a.pace} /km・平均心率 {a.avgHr}</div>
+                <div class="opacity-60">{fmtDate(a.date)}・{a.type}</div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p class="text-sm opacity-50">資料來源：{data.source}・更新於 {data.updatedAt}（預覽版為範例資料）</p>
+    </div>
+  </div>
+  <script is:inline>
+    document.querySelectorAll("#sports-filter button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.f;
+        document.querySelectorAll("#sports-filter button").forEach(b => {
+          b.className = "px-3 py-1 rounded-full " + (b === btn ? "bg-(--primary) text-white" : "bg-black/5 dark:bg-white/10");
+        });
+        document.querySelectorAll("section[data-month]").forEach(sec => {
+          let km = 0, min = 0, n = 0;
+          sec.querySelectorAll("article").forEach(card => {
+            const show = f === "all" || card.dataset.type === f;
+            card.style.display = show ? "" : "none";
+            if (show) { km += Number(card.dataset.km); min += Number(card.dataset.min); n++; }
+          });
+          sec.style.display = n ? "" : "none";
+          sec.querySelector("[data-month-km]").textContent = km.toFixed(2) + " km";
+          sec.querySelector("[data-month-meta]").textContent = n + " 次運動・" + (min / 60).toFixed(1) + " 小時";
+        });
+      });
+    });
+  </script>
+</MainGridLayout>

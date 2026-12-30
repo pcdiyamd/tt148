@@ -15,6 +15,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 	links.push(LinkPresets.Home);
 	links.push(LinkPresets.Archive);
+	links.push({ name: "運動", url: "/sports/", icon: "material-symbols:directions-run" });
 
 	return { links } as NavBarConfig;
 };
