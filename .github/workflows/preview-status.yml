@@ -1,0 +1,32 @@
+# Sveltia CMS 預覽流程：草稿分支 cms/** 開 PR 時，Cloudflare Pages 會建預覽站，
+# 但它用 check run 回報，fine-grained token 讀不到，後台就找不到預覽連結。
+# 這支 workflow 把可預測的分支別名網址寫成 commit status，後台讀得到。
+name: Report deploy preview
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  statuses: write
+jobs:
+  preview:
+    if: startsWith(github.head_ref, 'cms/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post preview URL as commit status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.head_ref }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          alias=$(echo "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g; s/^-*//; s/-*$//' | cut -c1-28 | sed 's/-*$//')
+          url="https://${alias}.tt148.pages.dev/"
+          echo "Preview: $url"
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$url" || true)
+            [ "$code" = "200" ] && break
+            sleep 10
+          done
+          curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/statuses/$SHA" \
+            -d "{\"state\":\"success\",\"context\":\"pages/preview\",\"target_url\":\"$url\",\"description\":\"Cloudflare Pages deploy preview\"}"

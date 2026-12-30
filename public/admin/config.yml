@@ -10,6 +10,8 @@ backend:
 
 site_url: https://tt148.pages.dev
 app_title: 只想要記錄
+# 預覽流程：儲存先進臨時分支＋Pull Request（Cloudflare 建預覽站），按發布才合併上線
+publish_mode: preview
 locale: zh_Hant
 
 # 全域媒體（文章以外的圖片）；文章圖片用下方 collection 的 entry-relative 設定，
@@ -38,6 +40,7 @@ collections:
     extension: md
     format: yaml-frontmatter
     slug: '{{slug}}'
+    preview_path: '/posts/{{slug}}/'
     summary: '{{title}}（{{published | date("YYYY-MM-DD")}}）'
     sortable_fields:
       fields: [published, title]
@@ -110,6 +113,7 @@ collections:
       - name: about
         label: 關於頁
         file: src/content/spec/about.md
+        preview_path: '/about/'
         format: yaml-frontmatter
         fields:
           - name: body
