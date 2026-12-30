@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Sveltia CMS 後台設定 — 只想要記錄 (tt148.pages.dev)
+# 登入方式：Sign In with Token（GitHub fine-grained PAT，只授權 pcdiyamd/tt148，
+# Contents: Read and write）。Token 只存在瀏覽器 local storage，不要寫進這個檔案。
+
+backend:
+  name: github
+  repo: pcdiyamd/tt148
+  branch: main
+
+site_url: https://tt148.pages.dev
+app_title: 只想要記錄
+locale: zh_Hant
+
+# 全域媒體（文章以外的圖片）；文章圖片用下方 collection 的 entry-relative 設定，
+# 存在文章自己的資料夾裡，跟 index.md 放一起。
+media_folder: /public/uploads
+public_folder: /uploads
+
+# 空的 optional 欄位不要寫進 frontmatter，避免 Astro schema 驗證失敗
+output:
+  omit_empty_optional_fields: true
+
+slug:
+  encoding: unicode
+  clean_accents: true
+  sanitize_replacement: '-'
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    folder: src/content/posts
+    path: '{{slug}}/index'
+    media_folder: ''
+    public_folder: './'
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: '{{slug}}'
+    summary: '{{title}}（{{published | date("YYYY-MM-DD")}}）'
+    sortable_fields:
+      fields: [published, title]
+      default:
+        field: published
+        direction: descending
+    fields:
+      - name: title
+        label: 標題
+        widget: string
+        hint: 新文章的網址 slug 會依標題產生，可在建立時改成英文短網址。
+      - name: published
+        label: 發布日期
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+      - name: updated
+        label: 更新日期
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        required: false
+      - name: description
+        label: 摘要
+        widget: text
+        required: false
+      - name: image
+        label: 封面圖
+        widget: image
+        required: false
+        hint: 上傳後會存在這篇文章的資料夾裡。
+      - name: category
+        label: 分類
+        widget: string
+        required: false
+      - name: tags
+        label: 標籤
+        widget: list
+        required: false
+      - name: draft
+        label: 草稿（不上線）
+        widget: boolean
+        default: false
+        required: false
+      - name: pinned
+        label: 置頂
+        widget: boolean
+        default: false
+        required: false
+      - name: series
+        label: 系列名稱
+        widget: string
+        required: false
+      - name: seriesOrder
+        label: 系列順序
+        widget: number
+        value_type: int
+        required: false
+      - name: body
+        label: 內文
+        widget: markdown
+
+  - name: pages
+    label: 頁面
+    files:
+      - name: about
+        label: 關於頁
+        file: src/content/spec/about.md
+        format: yaml-frontmatter
+        fields:
+          - name: body
+            label: 內文
+            widget: markdown
