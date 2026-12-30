@@ -21,6 +21,9 @@ public_folder: /uploads
 output:
   omit_empty_optional_fields: true
 
+editor:
+  live_preview: true
+
 slug:
   encoding: unicode
   clean_accents: true
@@ -38,6 +41,7 @@ collections:
     extension: md
     format: yaml-frontmatter
     slug: '{{slug}}'
+    preview_path: '/posts/{{slug}}/'
     summary: '{{title}}（{{published | date("YYYY-MM-DD")}}）'
     sortable_fields:
       fields: [published, title]
@@ -110,6 +114,7 @@ collections:
       - name: about
         label: 關於頁
         file: src/content/spec/about.md
+        preview_path: '/about/'
         format: yaml-frontmatter
         fields:
           - name: body
