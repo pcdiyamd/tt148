@@ -8,7 +8,7 @@ category: blog
 tags:
   - astro
   - Sveltia CMS
-draft: true
+draft: false
 pinned: false
 ---
 
