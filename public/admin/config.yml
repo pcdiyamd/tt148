@@ -39,7 +39,9 @@ collections:
     create: true
     extension: md
     format: yaml-frontmatter
-    slug: '{{slug}}'
+    slug:
+      template: '{{slug}}'
+      editable: true
     preview_path: '/posts/{{slug}}/'
     summary: '{{title}}（{{published | date("YYYY-MM-DD")}}）'
     sortable_fields:
