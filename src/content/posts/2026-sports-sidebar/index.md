@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /posts/版面側邊欄加入運動記錄/
 title: 版面側邊欄加入運動記錄
 published: 2026-12-31
 updated: 2026-12-31
