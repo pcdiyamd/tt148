@@ -9,7 +9,7 @@ image: ./Gemini_Generated_Image_936d22990ed11f49.jpeg
 category: blog
 tags:
   - astro
-draft: true
+draft: false
 pinned: false
 ---
 
