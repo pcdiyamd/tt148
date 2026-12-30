@@ -84,12 +84,6 @@ collections:
         label: 標籤
         widget: list
         required: false
-      - name: draft
-        label: 草稿（通常不要勾）
-        hint: 預覽流程存檔本身就是草稿；勾了這裡，預覽站和正式站都不會顯示這篇文章
-        widget: boolean
-        default: false
-        required: false
       - name: pinned
         label: 置頂
         widget: boolean
