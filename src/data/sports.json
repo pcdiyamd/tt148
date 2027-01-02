@@ -3,6 +3,14 @@
   "source": "COROS",
   "activities": [
     {
+      "date": "2027-01-02",
+      "type": "健走",
+      "distanceKm": 2.66,
+      "durationMin": 39,
+      "pace": "14'44\"",
+      "avgHr": 100
+    },
+    {
       "date": "2026-11-21",
       "type": "健走",
       "distanceKm": 2.11,
